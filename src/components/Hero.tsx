@@ -78,11 +78,8 @@ export function Hero() {
         </div>
 
         {/* Right Framed Editorial Portrait */}
-        <div
-          className="lg:col-span-5 relative flex justify-center lg:justify-end"
-          style={{ perspective: "1200px" }}
-        >
-          <div className="group/card relative w-full max-w-[430px] transition-transform duration-500 hover:[transform:rotateY(-5deg)_rotateX(3deg)]">
+        <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div className="relative w-full max-w-[430px]">
             {/* Decorative Offset Gold Frame */}
             <div
               aria-hidden="true"

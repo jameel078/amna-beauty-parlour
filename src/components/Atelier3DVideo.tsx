@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Play, Pause, Sparkles, Layers, ArrowRight } from "lucide-react";
+import { Sparkles, Layers, ArrowRight } from "lucide-react";
 
 interface ReelChapter {
   id: string;
@@ -22,8 +22,7 @@ const REEL_CHAPTERS: ReelChapter[] = [
       "Inside AMNA's private soundproof bridal suites—airbrush luminosity, hand-pinned florals, and couture draping.",
     duration: "0:45",
     image: "/images/bridal-glam.jpg",
-    videoUrl:
-      "https://assets.mixkit.co/videos/preview/mixkit-woman-applying-makeup-with-a-brush-42879-large.mp4",
+    videoUrl: "/videos/bridal-makeup.mp4",
   },
   {
     id: "reel-2",
@@ -34,8 +33,7 @@ const REEL_CHAPTERS: ReelChapter[] = [
     duration: "0:38",
     image:
       "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
-    videoUrl:
-      "https://assets.mixkit.co/videos/preview/mixkit-woman-having-a-facial-massage-at-a-spa-42876-large.mp4",
+    videoUrl: "/videos/facial-ritual.mp4",
   },
   {
     id: "reel-3",
@@ -46,15 +44,12 @@ const REEL_CHAPTERS: ReelChapter[] = [
     duration: "0:52",
     image:
       "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
-    videoUrl:
-      "https://assets.mixkit.co/videos/preview/mixkit-hairdresser-drying-a-womans-hair-42882-large.mp4",
+    videoUrl: "/videos/hair-couture.mp4",
   },
 ];
 
 export function Atelier3DVideo() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -63,25 +58,18 @@ export function Atelier3DVideo() {
 
   // Auto-advance cinema reel
   useEffect(() => {
-    if (!isPlaying) return;
     const interval = setInterval(() => {
       setActiveIndex((idx) => (idx + 1) % REEL_CHAPTERS.length);
-    }, 8000);
+    }, 9000);
     return () => clearInterval(interval);
-  }, [isPlaying]);
+  }, []);
 
-  // Sync HTML5 video play/pause
+  // Ensure HTML5 video plays cleanly on chapter switch
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
-    if (isPlaying) {
-      vid.play().catch(() => {
-        // Fallback to animated 3D canvas + Ken Burns frame seamlessly
-      });
-    } else {
-      vid.pause();
-    }
-  }, [isPlaying, activeIndex]);
+    vid.play().catch(() => {});
+  }, [activeIndex]);
 
   // 3D Volumetric Golden Particle & Orbit Canvas
   useEffect(() => {
@@ -137,13 +125,11 @@ export function Atelier3DVideo() {
 
       // Depth-sorted 3D bokeh shimmer particles
       for (const p of particles) {
-        if (isPlaying) {
-          p.x += p.vx * (1 + p.z);
-          p.y += p.vy * (1 + p.z);
-          if (p.y < -0.05) p.y = 1.05;
-          if (p.x < -0.05) p.x = 1.05;
-          if (p.x > 1.05) p.x = -0.05;
-        }
+        p.x += p.vx * (1 + p.z);
+        p.y += p.vy * (1 + p.z);
+        if (p.y < -0.05) p.y = 1.05;
+        if (p.x < -0.05) p.x = 1.05;
+        if (p.x > 1.05) p.x = -0.05;
         const px = p.x * w;
         const py = p.y * h;
         const radius = p.size * (1 + p.z * 1.4);
@@ -164,16 +150,7 @@ export function Atelier3DVideo() {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
     };
-  }, [isPlaying]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -ny * 10, y: nx * 12 });
-  };
-
-  const handleMouseLeave = () => setTilt({ x: 0, y: 0 });
+  }, []);
 
   return (
     <section
@@ -206,33 +183,20 @@ export function Atelier3DVideo() {
           </p>
         </div>
 
-        {/* 3D Perspective Stage */}
-        <div
-          className="relative"
-          style={{ perspective: "1400px" }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div
-            className="relative rounded-3xl border border-[#C8A262]/40 bg-[#14100E] overflow-hidden shadow-[0_35px_90px_rgba(0,0,0,0.8)] transition-transform duration-200 ease-out"
-            style={{
-              transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-              transformStyle: "preserve-3d",
-            }}
-          >
+        {/* Cinema Stage (Static, no mouse tilt) */}
+        <div className="relative">
+          <div className="relative rounded-3xl border border-[#C8A262]/40 bg-[#14100E] overflow-hidden shadow-[0_35px_90px_rgba(0,0,0,0.8)]">
             {/* Cinema Viewport */}
             <div className="relative aspect-[4/5] sm:aspect-[16/9] min-h-[420px] sm:min-h-[480px] overflow-hidden bg-[#0C0A09]">
-              {/* Base Image / Ken Burns 3D Motion Layer */}
+              {/* Base Image Fallback Layer */}
               <img
                 key={activeChapter.image}
                 src={activeChapter.image}
                 alt={activeChapter.title}
-                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[8000ms] ease-linear ${
-                  isPlaying ? "scale-110" : "scale-100"
-                }`}
+                className="absolute inset-0 h-full w-full object-cover"
               />
 
-              {/* Real HTML5 Video Layer (when available) */}
+              {/* Real HTML5 Local HD Video Layer */}
               {!videoFailed[activeChapter.id] && (
                 <video
                   ref={videoRef}
@@ -249,7 +213,7 @@ export function Atelier3DVideo() {
                       [activeChapter.id]: true,
                     }))
                   }
-                  className="absolute inset-0 h-full w-full object-cover opacity-85"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               )}
 
@@ -261,27 +225,6 @@ export function Atelier3DVideo() {
 
               {/* Luxury Vignette Gradient */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/35 to-[#0C0A09]/30" />
-
-              {/* Top Floating Play/Pause Control */}
-              <div className="absolute top-4 sm:top-5 right-4 sm:right-5 flex items-center justify-end">
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((p) => !p)}
-                  className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#C8A262]/45 bg-[#0C0A09]/75 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F8F4EE] hover:bg-[#C8A262] hover:text-[#0C0A09] transition-all cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <>
-                      <Pause className="h-3.5 w-3.5" />
-                      <span>Pause</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3.5 w-3.5" />
-                      <span>Play</span>
-                    </>
-                  )}
-                </button>
-              </div>
 
               {/* Bottom Cinema Caption & CTA */}
               <div className="absolute bottom-5 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
@@ -318,7 +261,6 @@ export function Atelier3DVideo() {
                     type="button"
                     onClick={() => {
                       setActiveIndex(idx);
-                      setIsPlaying(true);
                     }}
                     className={`p-5 text-left transition-all cursor-pointer ${
                       isActive
