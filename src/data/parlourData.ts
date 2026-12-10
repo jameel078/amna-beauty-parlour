@@ -281,14 +281,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Luminous glass skin, soft kohl definition, and hand-pinned ivory florals.",
   },
   {
-    id: "gal-2",
-    title: "The AMNA Sanctuary",
-    category: "Sanctuary",
-    artist: "AMNA Flagship · Private Suites",
-    image: "/images/salon-interior.jpg",
-    caption: "Sleek architectural mirrors, bespoke styling stations, and serene private suites.",
-  },
-  {
     id: "gal-3",
     title: "Champagne Editorial Glow",
     category: "Editorial",
