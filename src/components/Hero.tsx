@@ -20,7 +20,7 @@ export function Hero() {
         <div className="lg:col-span-7 space-y-8">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8A262]/30 bg-[#16120F]/90 px-4 py-1.5 text-[11px] uppercase tracking-[0.26em] text-[#E5C787]">
             <Sparkles className="h-3.5 w-3.5 text-[#C8A262]" />
-            <span>Lahore · Karachi · Private Bridal Suites</span>
+            <span>Kasur · Private Bridal Suites</span>
           </div>
 
           <h1 className="font-serif text-[2.65rem] sm:text-6xl lg:text-[4.75rem] leading-[1.04] tracking-tight text-[#F8F4EE] font-normal">

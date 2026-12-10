@@ -22,8 +22,8 @@ const ARTIST_TIERS = [
   "Senior Hair & Skin Artist",
 ];
 const BRANCHES = [
-  "Lahore — Gulberg III Flagship",
-  "Karachi — Clifton Block 4 Suite",
+  "Kasur — Flagship Atelier",
+  "Kasur — Private Bridal Suite",
 ];
 
 export function BookingSection({ preselectedService }: BookingSectionProps) {
@@ -97,8 +97,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                   Flagship Ateliers
                 </p>
                 <p className="text-xs text-[#9E9285] mt-0.5">
-                  24-B MM Alam Road, Gulberg III, Lahore · Boat Basin, Clifton
-                  Block 4, Karachi
+                  AMNA Premier Beauty Atelier, Main Boulevard, Kasur
                 </p>
               </div>
             </div>

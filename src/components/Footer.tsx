@@ -52,8 +52,8 @@ export function Footer() {
             Flagship Suites
           </h4>
           <ul className="space-y-2.5 text-xs text-[#8E8275]">
-            <li>24-B MM Alam Road, Gulberg III, Lahore</li>
-            <li>Boat Basin, Clifton Block 4, Karachi</li>
+            <li>AMNA Premier Beauty Atelier, Main Boulevard, Kasur</li>
+            <li>Private Bridal &amp; VIP Suites, Kasur</li>
             <li>Tue – Sun: 11:00 AM – 8:30 PM</li>
           </ul>
         </div>
