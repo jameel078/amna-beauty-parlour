@@ -186,7 +186,7 @@ export function Atelier3DVideo() {
         <div className="relative">
           <div className="relative rounded-3xl border border-[#C8A262]/40 bg-[#14100E] overflow-hidden shadow-[0_35px_90px_rgba(0,0,0,0.8)]">
             {/* Cinema Viewport */}
-            <div className="relative aspect-[4/5] sm:aspect-[16/9] min-h-[420px] sm:min-h-[480px] overflow-hidden bg-[#0C0A09]">
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9] overflow-hidden bg-[#0C0A09]">
               {/* Base Image Fallback Layer */}
               <img
                 key={activeChapter.image}
@@ -234,7 +234,7 @@ export function Atelier3DVideo() {
                   <h3 className="font-serif text-2xl sm:text-4xl text-[#F8F4EE] leading-tight">
                     {activeChapter.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#D6CCC0] leading-relaxed line-clamp-2 sm:line-clamp-none">
+                  <p className="text-xs sm:text-sm text-[#D6CCC0] leading-relaxed">
                     {activeChapter.subtitle}
                   </p>
                 </div>

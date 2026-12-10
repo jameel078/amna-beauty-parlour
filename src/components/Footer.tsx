@@ -95,7 +95,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-[#C8A262]/10 py-6 text-center text-[11px] tracking-[0.18em] uppercase text-[#6D6358]">
+      <div className="border-t border-[#C8A262]/10 pt-6 pb-24 lg:pb-6 px-5 text-center text-[11px] tracking-[0.18em] uppercase text-[#6D6358]">
         © {new Date().getFullYear()} AMNA Premier Beauty Atelier. All Rights Reserved.
       </div>
 
