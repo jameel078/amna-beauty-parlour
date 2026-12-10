@@ -23,7 +23,7 @@ export function Hero() {
             <span>Lahore · Karachi · Private Bridal Suites</span>
           </div>
 
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.75rem] leading-[1.02] tracking-tight text-[#F8F4EE] font-normal">
+          <h1 className="font-serif text-[2.65rem] sm:text-6xl lg:text-[4.75rem] leading-[1.04] tracking-tight text-[#F8F4EE] font-normal">
             Where Timeless{" "}
             <span className="italic bg-gradient-to-r from-[#C8A262] via-[#F3DFB1] to-[#C8A262] bg-clip-text text-transparent font-normal">
               Radiance
@@ -55,22 +55,22 @@ export function Hero() {
           </div>
 
           {/* Trust Metrics */}
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-[#C8A262]/15 max-w-lg">
+          <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-7 sm:pt-8 border-t border-[#C8A262]/15 max-w-lg">
             <div>
-              <p className="font-serif text-3xl text-[#E5C787]">1,200+</p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#9C8F82] mt-1">
+              <p className="font-serif text-2xl sm:text-3xl text-[#E5C787]">1,200+</p>
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#9C8F82] mt-1">
                 Brides Styled
               </p>
             </div>
             <div>
-              <p className="font-serif text-3xl text-[#E5C787]">4.9 ★</p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#9C8F82] mt-1">
+              <p className="font-serif text-2xl sm:text-3xl text-[#E5C787]">4.9 ★</p>
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#9C8F82] mt-1">
                 Verified Rating
               </p>
             </div>
             <div>
-              <p className="font-serif text-3xl text-[#E5C787]">100%</p>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#9C8F82] mt-1">
+              <p className="font-serif text-2xl sm:text-3xl text-[#E5C787]">100%</p>
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#9C8F82] mt-1">
                 Luxury Brands
               </p>
             </div>
@@ -111,7 +111,7 @@ export function Hero() {
             </div>
 
             {/* Floating Credential Badge */}
-            <div className="animate-float-slow absolute -left-4 sm:-left-8 top-12 rounded-2xl border border-[#C8A262]/35 bg-[#14110F]/90 backdrop-blur-md px-4 py-3 shadow-2xl">
+            <div className="animate-float-slow absolute left-3 sm:-left-6 top-6 sm:top-12 rounded-2xl border border-[#C8A262]/35 bg-[#14110F]/90 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xl">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C8A262]/15 text-[#E5C787]">
                   <ShieldCheck className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function Hero() {
 
       {/* Bottom Luxury Pillars Strip */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full mt-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-[#C8A262]/15 bg-[#13100E]/80 px-6 py-4 text-center">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-[#C8A262]/15 bg-[#13100E]/80 px-4 sm:px-6 py-4 text-center">
           {[
             "Private VIP Bridal Suites",
             "24K Gold & Glass-Skin Facials",
@@ -145,7 +145,7 @@ export function Hero() {
           ].map((pillar) => (
             <div
               key={pillar}
-              className="text-[11px] uppercase tracking-[0.18em] text-[#C9BDAF]"
+              className="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#C9BDAF]"
             >
               <span className="text-[#C8A262] mr-2">✦</span>
               {pillar}

@@ -52,7 +52,7 @@ export function ServicesSection({
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2.5 mb-12 border-b border-[#171310]/10 pb-5">
+        <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-10 sm:mb-12 border-b border-[#171310]/10 pb-5">
           {SERVICE_CATEGORIES.map((category) => {
             const isActive = activeCategory === category.id;
             return (
@@ -60,7 +60,7 @@ export function ServicesSection({
                 key={category.id}
                 type="button"
                 onClick={() => setActiveCategory(category.id)}
-                className={`rounded-full px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium transition-all cursor-pointer ${
+                className={`rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.18em] font-medium transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#171310] text-[#F8F4EE] shadow-md"
                     : "bg-[#EFE8DD] text-[#5C5248] hover:bg-[#E4DACB] hover:text-[#171310]"
@@ -80,7 +80,7 @@ export function ServicesSection({
               className="group relative flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/80 p-7 sm:p-8 transition-all duration-300 hover:border-[#C8A262] hover:shadow-[0_18px_45px_rgba(23,19,16,0.07)]"
             >
               <div>
-                <div className="flex items-start justify-between gap-4 mb-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-3">
                   <div>
                     {service.badge && (
                       <span className="inline-block mb-2 rounded-full bg-[#C8A262]/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C6B32]">
@@ -92,7 +92,7 @@ export function ServicesSection({
                     </h3>
                   </div>
 
-                  <span className="shrink-0 font-serif text-2xl font-semibold text-[#8C6B32]">
+                  <span className="shrink-0 font-serif text-xl sm:text-2xl font-semibold text-[#8C6B32]">
                     {formatPrice(service.pricePKR, service.priceUSD, currency)}
                   </span>
                 </div>

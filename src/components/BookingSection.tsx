@@ -120,7 +120,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
         {/* Right Booking Form / Confirmation Card */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-[#C8A262]/25 bg-[#14110F]/95 p-7 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.6)]">
+          <div className="rounded-3xl border border-[#C8A262]/25 bg-[#14110F]/95 p-5 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.6)]">
             {bookingRef ? (
               <div className="text-center py-6 space-y-6">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#C8A262]/15 border border-[#C8A262]/40 text-[#E5C787]">
@@ -249,7 +249,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
                         required
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full rounded-xl border border-[#C8A262]/25 bg-[#1C1815] px-4 py-3 text-sm text-[#F5EFE6] focus:border-[#E5C787] focus:outline-none"
+                        className="w-full min-w-0 rounded-xl border border-[#C8A262]/25 bg-[#1C1815] px-4 py-3 text-sm text-[#F5EFE6] focus:border-[#E5C787] focus:outline-none"
                       />
                     </div>
                   </div>

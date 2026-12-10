@@ -45,7 +45,7 @@ export function BridalSection({
         </div>
 
         {/* Bridal Tier Cards */}
-        <div className="grid lg:grid-cols-3 gap-7 items-stretch">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
           {BRIDAL_PACKAGES.map((pkg) => (
             <div
               key={pkg.id}

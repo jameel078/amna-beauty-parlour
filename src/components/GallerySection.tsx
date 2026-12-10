@@ -96,7 +96,7 @@ export function GallerySection() {
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="relative max-w-3xl w-full overflow-hidden rounded-3xl border border-[#C8A262]/40 bg-[#14110F] shadow-2xl"
+            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-[#C8A262]/40 bg-[#14110F] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

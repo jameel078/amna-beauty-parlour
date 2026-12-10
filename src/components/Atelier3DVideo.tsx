@@ -228,7 +228,7 @@ export function Atelier3DVideo() {
             }}
           >
             {/* Cinema Viewport */}
-            <div className="relative aspect-[16/9] min-h-[340px] sm:min-h-[480px] overflow-hidden bg-[#0C0A09]">
+            <div className="relative aspect-[4/5] sm:aspect-[16/9] min-h-[420px] sm:min-h-[480px] overflow-hidden bg-[#0C0A09]">
               {/* Base Image / Ken Burns 3D Motion Layer */}
               <img
                 key={activeChapter.image}
@@ -270,16 +270,16 @@ export function Atelier3DVideo() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/35 to-[#0C0A09]/30" />
 
               {/* Top Floating 3D Depth Badge */}
-              <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A262]/40 bg-[#0C0A09]/70 backdrop-blur-md px-3.5 py-1.5 text-[10px] uppercase tracking-[0.24em] text-[#E5C787]">
+              <div className="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex items-center justify-between gap-2 sm:gap-4">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A262]/40 bg-[#0C0A09]/70 backdrop-blur-md px-3 py-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#E5C787]">
                   <span className="h-2 w-2 rounded-full bg-[#E5C787] animate-pulse" />
-                  <span>3D Interactive Reel · {activeChapter.number}</span>
+                  <span>3D Reel · {activeChapter.number}</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  className="flex items-center gap-2 rounded-full border border-[#C8A262]/45 bg-[#0C0A09]/75 backdrop-blur-md px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-[#F8F4EE] hover:bg-[#C8A262] hover:text-[#0C0A09] transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#C8A262]/45 bg-[#0C0A09]/75 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F8F4EE] hover:bg-[#C8A262] hover:text-[#0C0A09] transition-all cursor-pointer"
                 >
                   {isPlaying ? (
                     <>
@@ -296,22 +296,22 @@ export function Atelier3DVideo() {
               </div>
 
               {/* Bottom Cinema Caption & CTA */}
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-                <div className="max-w-xl space-y-2">
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#E5C787]">
+              <div className="absolute bottom-5 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
+                <div className="max-w-xl space-y-1.5 sm:space-y-2">
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E5C787]">
                     Chapter {activeChapter.number} · {activeChapter.duration}
                   </p>
-                  <h3 className="font-serif text-3xl sm:text-4xl text-[#F8F4EE]">
+                  <h3 className="font-serif text-2xl sm:text-4xl text-[#F8F4EE] leading-tight">
                     {activeChapter.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#D6CCC0] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#D6CCC0] leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {activeChapter.subtitle}
                   </p>
                 </div>
 
                 <a
                   href="#booking"
-                  className="shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C8A262] to-[#E5C787] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0C0A09] shadow-lg hover:shadow-[0_0_30px_rgba(200,162,98,0.45)] transition-all"
+                  className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C8A262] to-[#E5C787] px-5 sm:px-6 py-2.5 sm:py-3 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0C0A09] shadow-lg hover:shadow-[0_0_30px_rgba(200,162,98,0.45)] transition-all"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Book Experience</span>
