@@ -64,11 +64,11 @@ export function Footer() {
           </h4>
           <div className="space-y-3 text-xs">
             <a
-              href="tel:+923000000000"
+              href="tel:+923228482860"
               className="flex items-center gap-2 hover:text-[#F8F4EE]"
             >
               <Phone className="h-3.5 w-3.5 text-[#C8A262]" />
-              <span>+92 300 000 0000</span>
+              <span>+92 322 848 2860</span>
             </a>
             <a
               href="https://instagram.com"
@@ -101,7 +101,7 @@ export function Footer() {
 
       {/* Floating WhatsApp Concierge Pill */}
       <a
-        href="https://wa.me/923000000000"
+        href="https://wa.me/923228482860?text=Assalam-o-Alaikum%20AMNA%20Premier%20Beauty%20Atelier!%20I%20would%20like%20to%20inquire%20about%20an%20appointment."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with AMNA WhatsApp Concierge"

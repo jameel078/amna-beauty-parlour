@@ -156,7 +156,7 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
 
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                   <a
-                    href={`https://wa.me/923000000000?text=${whatsappMessage}`}
+                    href={`https://wa.me/923228482860?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C8A262] to-[#E5C787] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#0C0A09] shadow-lg hover:shadow-[0_0_30px_rgba(200,162,98,0.4)] transition-all"
