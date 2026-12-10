@@ -38,12 +38,11 @@ const REEL_CHAPTERS: ReelChapter[] = [
   {
     id: "reel-3",
     number: "03",
-    title: "Silk Hair & Sanctuary Tour",
+    title: "Bridal Hair & Makeup Session",
     subtitle:
-      "Travertine arches, brushed brass mirrors, and dimensional French balayage finished with mirror-gloss keratin.",
+      "Curling, sculpting, and luminous bridal glam crafted in our private suites.",
     duration: "0:52",
-    image:
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/bridal-glam.jpg",
     videoUrl: "/videos/hair-couture.mp4",
   },
 ];

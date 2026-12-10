@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { Atelier3DVideo } from "@/components/Atelier3DVideo";
 import { ServicesSection } from "@/components/ServicesSection";
 import { BridalSection } from "@/components/BridalSection";
 import { GallerySection } from "@/components/GallerySection";
@@ -28,6 +29,7 @@ export default function Home() {
       <Navbar currency={currency} onCurrencyChange={setCurrency} />
       <main className="flex-1">
         <Hero />
+        <Atelier3DVideo />
         <ServicesSection
           currency={currency}
           onSelectService={handleSelectAndScroll}
