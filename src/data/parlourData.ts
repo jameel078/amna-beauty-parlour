@@ -282,12 +282,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-2",
-    title: "Travertine Sanctuary",
+    title: "The AMNA Sanctuary",
     category: "Sanctuary",
     artist: "AMNA Flagship · Private Suites",
-    image:
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
-    caption: "Warm travertine arches, brushed brass mirrors, and serene private styling suites.",
+    image: "/images/salon-interior.jpg",
+    caption: "Sleek architectural mirrors, bespoke styling stations, and serene private suites.",
   },
   {
     id: "gal-3",
