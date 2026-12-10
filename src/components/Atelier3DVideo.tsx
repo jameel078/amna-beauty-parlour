@@ -55,25 +55,18 @@ export function Atelier3DVideo() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [progress, setProgress] = useState(0);
   const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const activeChapter = REEL_CHAPTERS[activeIndex];
 
-  // Auto-progress cinema reel
+  // Auto-advance cinema reel
   useEffect(() => {
     if (!isPlaying) return;
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          setActiveIndex((idx) => (idx + 1) % REEL_CHAPTERS.length);
-          return 0;
-        }
-        return prev + 1.25;
-      });
-    }, 100);
+      setActiveIndex((idx) => (idx + 1) % REEL_CHAPTERS.length);
+    }, 8000);
     return () => clearInterval(interval);
   }, [isPlaying]);
 
@@ -269,13 +262,8 @@ export function Atelier3DVideo() {
               {/* Luxury Vignette Gradient */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/35 to-[#0C0A09]/30" />
 
-              {/* Top Floating 3D Depth Badge */}
-              <div className="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex items-center justify-between gap-2 sm:gap-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A262]/40 bg-[#0C0A09]/70 backdrop-blur-md px-3 py-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#E5C787]">
-                  <span className="h-2 w-2 rounded-full bg-[#E5C787] animate-pulse" />
-                  <span>3D Reel · {activeChapter.number}</span>
-                </div>
-
+              {/* Top Floating Play/Pause Control */}
+              <div className="absolute top-4 sm:top-5 right-4 sm:right-5 flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
@@ -299,7 +287,7 @@ export function Atelier3DVideo() {
               <div className="absolute bottom-5 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
                 <div className="max-w-xl space-y-1.5 sm:space-y-2">
                   <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E5C787]">
-                    Chapter {activeChapter.number} · {activeChapter.duration}
+                    Chapter {activeChapter.number}
                   </p>
                   <h3 className="font-serif text-2xl sm:text-4xl text-[#F8F4EE] leading-tight">
                     {activeChapter.title}
@@ -318,14 +306,6 @@ export function Atelier3DVideo() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-
-              {/* Progress Bar */}
-              <div className="absolute bottom-0 inset-x-0 h-1 bg-[#2A221B]">
-                <div
-                  className="h-full bg-gradient-to-r from-[#C8A262] to-[#E5C787] transition-all duration-100"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
             </div>
 
             {/* Chapter Switcher Strip */}
@@ -338,7 +318,6 @@ export function Atelier3DVideo() {
                     type="button"
                     onClick={() => {
                       setActiveIndex(idx);
-                      setProgress(0);
                       setIsPlaying(true);
                     }}
                     className={`p-5 text-left transition-all cursor-pointer ${
@@ -349,7 +328,6 @@ export function Atelier3DVideo() {
                   >
                     <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#C8A262] mb-1">
                       <span>Chapter {chap.number}</span>
-                      <span>{chap.duration}</span>
                     </div>
                     <p
                       className={`font-serif text-xl ${

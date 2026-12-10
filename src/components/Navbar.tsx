@@ -10,7 +10,6 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: "3D Reel", href: "#atelier-3d" },
   { label: "Services", href: "#services" },
   { label: "Bridal Atelier", href: "#bridal" },
   { label: "Lookbook", href: "#gallery" },
