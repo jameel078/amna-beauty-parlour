@@ -3,7 +3,7 @@ export type Currency = "PKR" | "USD";
 export interface ServiceItem {
   id: string;
   name: string;
-  category: "makeup" | "hair" | "skin" | "nails";
+  category: "makeup" | "hair" | "skin" | "nails" | "aesthetics";
   duration: string;
   pricePKR: number;
   priceUSD: number;
@@ -39,11 +39,23 @@ export interface Testimonial {
   rating: number;
 }
 
+export const PARTNER_BRANDS = [
+  "DIOR BEAUTY",
+  "CHARLOTTE TILBURY",
+  "NARS",
+  "ARMANI BEAUTY",
+  "M·A·C",
+  "GUINOT PARIS",
+  "OLAPLEX",
+  "L'ORÉAL PROFESSIONNEL",
+];
+
 export const SERVICE_CATEGORIES = [
   { id: "makeup", label: "Signature Makeup" },
   { id: "hair", label: "Hair Couture" },
-  { id: "skin", label: "Skin & Glow Rituals" },
-  { id: "nails", label: "Nails & Spa" },
+  { id: "skin", label: "Skin & Spa" },
+  { id: "nails", label: "Nails & Lounge" },
+  { id: "aesthetics", label: "AMNA Aesthetics" },
 ] as const;
 
 export const SERVICES: ServiceItem[] = [
@@ -61,11 +73,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "mk-2",
-    name: "Red Carpet / Party Couture",
+    name: "Senior Artist Party Makeup",
     category: "makeup",
     duration: "105 mins",
-    pricePKR: 24000,
-    priceUSD: 88,
+    pricePKR: 25000,
+    priceUSD: 90,
     description:
       "High-definition sculpted glam with luxury Dior & Charlotte Tilbury prep, tailored for evening galas and events.",
   },
@@ -74,14 +86,34 @@ export const SERVICES: ServiceItem[] = [
     name: "Engagement & Nikkah Dewy Look",
     category: "makeup",
     duration: "2 hrs",
-    pricePKR: 38000,
-    priceUSD: 138,
+    pricePKR: 42000,
+    priceUSD: 152,
     badge: "Client Favorite",
     description:
       "Ethereal rose-gold radiance, petal-soft lip stain, intricate hair styling, and dupatta pinning.",
   },
   {
     id: "mk-4",
+    name: "Signature Mehndi & Mayoun Glam",
+    category: "makeup",
+    duration: "2 hrs",
+    pricePKR: 38000,
+    priceUSD: 138,
+    description:
+      "Sun-kissed bronze glow, kohl-rimmed eyes, fresh floral hair setting, and vibrant festive lip finish.",
+  },
+  {
+    id: "mk-5",
+    name: "Signature Walima Couture",
+    category: "makeup",
+    duration: "3 hrs",
+    pricePKR: 75000,
+    priceUSD: 272,
+    description:
+      "Soft editorial reception glamour with glass-skin luminosity, sculpted waves, and gown/veil pinning.",
+  },
+  {
+    id: "mk-6",
     name: "Private 1-on-1 Self-Makeup Masterclass",
     category: "makeup",
     duration: "2.5 hrs",
@@ -94,57 +126,58 @@ export const SERVICES: ServiceItem[] = [
   // Hair
   {
     id: "hr-1",
-    name: "Silk Blowout & Gloss Finish",
+    name: "Senior Stylist Cut & Silk Blowdry",
     category: "hair",
     duration: "60 mins",
-    pricePKR: 6500,
-    priceUSD: 24,
+    pricePKR: 4500,
+    priceUSD: 16,
     description:
-      "Detoxifying scalp cleanse, argan steam infusion, and bouncy Hollywood waves or glass-straight finish.",
+      "Precision tailored haircut, detoxifying scalp cleanse, and bouncy Hollywood waves or glass-straight finish.",
   },
   {
     id: "hr-2",
-    name: "French Balayage & Bond Repair",
+    name: "French Balayage & Highlights",
     category: "hair",
     duration: "3.5 hrs",
     pricePKR: 28000,
     priceUSD: 102,
     badge: "Olaplex Included",
     description:
-      "Hand-painted sun-lit dimension with ammonia-free gloss toner and intensive keratin bond reconstruction.",
+      "Hand-painted sun-lit dimension, lowlights, or root touch-up with ammonia-free gloss toner and bond repair.",
   },
   {
     id: "hr-3",
-    name: "Keratin Silk Infusion Therapy",
+    name: "Botox & Keratin Protein Therapy",
     category: "hair",
     duration: "3 hrs",
     pricePKR: 34000,
     priceUSD: 124,
+    badge: "Deep Repair",
     description:
-      "Formaldehyde-free smoothing ritual that eliminates frizz for up to 5 months while preserving natural volume.",
+      "Formaldehyde-free smoothing and BTX protein ritual that restores damaged strands and eliminates frizz.",
   },
   {
     id: "hr-4",
-    name: "Couture Bridal Updo & Floral Artistry",
+    name: "One-Tone Hair Transformation & Extensions",
     category: "hair",
-    duration: "90 mins",
-    pricePKR: 15000,
-    priceUSD: 55,
+    duration: "2.5 hrs",
+    pricePKR: 22000,
+    priceUSD: 80,
     description:
-      "Architectural low chignon or cascading textured waves adorned with fresh jasmine or delicate gold hairpins.",
+      "Rich uniform luxury gloss colour paired with optional 100% real Remy hair volume extensions.",
   },
 
-  // Skin
+  // Skin & Spa
   {
     id: "sk-1",
-    name: "24K Gold & Caviar Glass-Skin Facial",
+    name: "Power Bright Diamond Glow Facial",
     category: "skin",
     duration: "75 mins",
     pricePKR: 22000,
     priceUSD: 80,
     badge: "Signature Ritual",
     description:
-      "Ultrasonic pore refinement, lymphatic sculpting massage, 24K gold leaf mask, and LED collagen therapy.",
+      "Diamond micro-exfoliation, ultrasonic pore refinement, 24K gold mask, and LED collagen therapy.",
   },
   {
     id: "sk-2",
@@ -158,17 +191,17 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "sk-3",
-    name: "Bridal Pre-Glow 4-Week Programme",
+    name: "Holistic Healing Full Body Massage",
     category: "skin",
-    duration: "4 Sessions",
-    pricePKR: 68000,
-    priceUSD: 245,
+    duration: "75 mins",
+    pricePKR: 14500,
+    priceUSD: 52,
     description:
-      "Curated weekly brightening peels, microcurrent toning, and barrier-repair rituals leading up to your wedding.",
+      "Aromatherapy warm-oil massage releasing deep tension and restoring radiant circulation.",
   },
   {
     id: "sk-4",
-    name: "Aromatic Rose & Saffron Body Polish",
+    name: "Bridal Rose & Saffron Body Polisher",
     category: "skin",
     duration: "90 mins",
     pricePKR: 19500,
@@ -177,7 +210,7 @@ export const SERVICES: ServiceItem[] = [
       "Full-body exfoliation with Kashmiri saffron, warm almond oil wrap, and deeply relaxing steam therapy.",
   },
 
-  // Nails & Spa
+  // Nails & Lounge
   {
     id: "nl-1",
     name: "Russian BIAB Gel Manicure",
@@ -211,13 +244,57 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: "nl-4",
-    name: "Moroccan Hammam & Head Spa",
+    name: "Signature Mehndi & Threading Lounge",
     category: "nails",
-    duration: "90 mins",
-    pricePKR: 18000,
-    priceUSD: 66,
+    duration: "45 mins",
+    pricePKR: 6500,
+    priceUSD: 24,
     description:
-      "Waterfall halo scalp therapy paired with warm eucalyptus steam and black-soap mineral purification.",
+      "Organic dark-stain bridal henna artistry alongside gentle brow shaping and full-face luxury waxing.",
+  },
+
+  // AMNA Aesthetics
+  {
+    id: "ae-1",
+    name: "HIFU Non-Surgical Facelift",
+    category: "aesthetics",
+    duration: "60 mins",
+    pricePKR: 35000,
+    priceUSD: 126,
+    badge: "Clinical Luxury",
+    description:
+      "High-intensity focused ultrasound lifting for jawline sculpting, collagen renewal, and firm contours.",
+  },
+  {
+    id: "ae-2",
+    name: "Pico Laser & Pigmentation Glow",
+    category: "aesthetics",
+    duration: "45 mins",
+    pricePKR: 24000,
+    priceUSD: 88,
+    description:
+      "Gentle picosecond toning to fade dark spots, refine texture, and reveal even-toned porcelain radiance.",
+  },
+  {
+    id: "ae-3",
+    name: "Microneedling & PRP Skin Rejuvenation",
+    category: "aesthetics",
+    duration: "60 mins",
+    pricePKR: 26000,
+    priceUSD: 94,
+    badge: "Glass-Skin Boost",
+    description:
+      "Collagen induction paired with platelet-rich plasma or mesotherapy serums for luminous, youthful skin.",
+  },
+  {
+    id: "ae-4",
+    name: "Pain-Free Diode Laser Hair Removal",
+    category: "aesthetics",
+    duration: "45 mins",
+    pricePKR: 15000,
+    priceUSD: 55,
+    description:
+      "Ice-cooled multi-wavelength laser sessions safe for all skin tones with lasting silky smoothness.",
   },
 ];
 
@@ -248,7 +325,7 @@ export const BRIDAL_PACKAGES: BridalPackage[] = [
     includes: [
       "Master Director Airbrush Bridal Makeup",
       "Complimentary Makeup & Hair Trial Session",
-      "24K Gold Glass-Skin Facial (3 Days Prior)",
+      "Power Bright Diamond Facial (3 Days Prior)",
       "Couture Hair Architecture & Jewelry Setting",
       "Russian BIAB Bridal Nail Art & Spa Pedicure",
       "Dedicated Suite Assistant & Refreshments",
@@ -330,9 +407,9 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t-2",
     name: "Maham Qureshi",
-    service: "24K Gold Glass-Skin Facial",
+    service: "Power Bright Diamond Facial",
     quote:
-      "The private suite alone feels like a five-star retreat in Dubai. My skin had an instant glass-like radiance before my sister's Walima.",
+      "The private suite alone feels like a five-star retreat. My skin had an instant glass-like radiance before my sister's Walima.",
     rating: 5,
   },
   {
