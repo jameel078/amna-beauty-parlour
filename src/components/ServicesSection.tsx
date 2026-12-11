@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Clock, ArrowUpRight, Sparkles, Plus, Minus } from "lucide-react";
 import {
   SERVICES,
@@ -325,7 +326,12 @@ export function ServicesSection({
                     </span>
                   )}
                   <h3 className="font-serif text-2xl text-[#171310] leading-snug mb-2">
-                    {service.name}
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="hover:text-[#8C6B32] transition-colors"
+                    >
+                      {service.name}
+                    </Link>
                   </h3>
                   <p className="text-sm text-[#5C5248] leading-relaxed mb-5">
                     {service.description}
@@ -344,14 +350,23 @@ export function ServicesSection({
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.name)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171310] group-hover:text-[#8C6B32] transition-colors cursor-pointer"
-                  >
-                    <span>Reserve Details</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
+                  <div className="flex items-center justify-between gap-4">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171310] group-hover:text-[#8C6B32] transition-colors"
+                    >
+                      <span>View Details</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service.name)}
+                      className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C6B32] hover:text-[#171310] transition-colors cursor-pointer"
+                    >
+                      Quick Book
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
