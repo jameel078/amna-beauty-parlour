@@ -38,7 +38,7 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
       "Whether it is your Barat, Walima, or an intimate family celebration, our artists craft luminous, camera-ready looks tailored to your features.",
     prompt: "Let us create a look that perfectly matches your style and occasion.",
     ctaLabel: "Explore Makeup Offers",
-    ctaHref: "/services/signature-walima-couture",
+    ctaHref: "/services/signature-walima-makeup",
     image: "/images/bridal-glam.jpg",
     imageAlt: "AMNA Signature Bridal Makeup",
     items: [
@@ -76,7 +76,7 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
       "Step into quiet luxury with therapist-led facials, diamond micro-exfoliation, and holistic body rituals designed for instant radiance.",
     prompt: "Let us pamper you with spa treatments that restore your natural glow.",
     ctaLabel: "Explore Spa Offers",
-    ctaHref: "/services/power-bright-diamond-facial",
+    ctaHref: "/services/spa-facials",
     image:
       "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
     imageAlt: "AMNA Luxury Facial & Spa Ritual",
@@ -110,7 +110,7 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
       "From precision senior-stylist cuts and silk blowouts to dimensional French balayage and deep-repair keratin protein therapy.",
     prompt: "Discover expert hair artistry tailored to protect and elevate every strand.",
     ctaLabel: "Explore Hair Offers",
-    ctaHref: "/services/french-balayage-highlights",
+    ctaHref: "/services/hair-colour-highlights",
     image:
       "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
     imageAlt: "AMNA Hair Couture & Balayage",
@@ -328,13 +328,13 @@ export function ServicesSection({
             })}
           </div>
 
-          {/* 3-Column Rounded Service Menu Cards (Entire Card Clickable) */}
+          {/* 3-Column Rounded Service Menu Cards (Entire Card Clickable + Smooth Hover Zoom) */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredServices.map((service) => (
               <Link
                 key={service.id}
                 href={`/services/${service.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/90 p-6 sm:p-7 transition-all duration-300 hover:border-[#C8A262] hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,19,16,0.09)]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/90 p-6 sm:p-7 transition-all duration-300 ease-out hover:scale-[1.03] hover:-translate-y-1 hover:border-[#C8A262] hover:shadow-[0_22px_50px_rgba(23,19,16,0.12)]"
               >
                 <div>
                   {service.badge && (
@@ -353,8 +353,12 @@ export function ServicesSection({
                 <div className="space-y-3 pt-4 border-t border-[#171310]/10">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-serif text-xl font-semibold text-[#8C6B32]">
-                      From{" "}
-                      {formatPrice(service.pricePKR, service.priceUSD, currency)}
+                      {service.priceLabel ??
+                        `From ${formatPrice(
+                          service.pricePKR,
+                          service.priceUSD,
+                          currency
+                        )}`}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs text-[#756A5E]">
                       <Clock className="h-3.5 w-3.5 text-[#8C6B32]" />

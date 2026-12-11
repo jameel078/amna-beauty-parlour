@@ -171,7 +171,12 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
               {/* Price & Duration Row */}
               <div className="space-y-1 pt-1">
                 <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#E5C787]">
-                  From {formatPrice(service.pricePKR, service.priceUSD, currency)}
+                  {service.priceLabel ??
+                    `From ${formatPrice(
+                      service.pricePKR,
+                      service.priceUSD,
+                      currency
+                    )}`}
                 </p>
                 <p className="inline-flex items-center gap-1.5 text-sm text-[#9E9285]">
                   <Clock className="h-4 w-4 text-[#C8A262]" />
@@ -385,7 +390,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                   <Link
                     key={rel.id}
                     href={`/services/${rel.slug}`}
-                    className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/90 p-6 transition-all hover:border-[#C8A262] hover:shadow-lg"
+                    className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/90 p-6 transition-all duration-300 ease-out hover:scale-[1.03] hover:-translate-y-1 hover:border-[#C8A262] hover:shadow-lg"
                   >
                     <div>
                       <h3 className="font-serif text-2xl text-[#171310] group-hover:text-[#8C6B32] transition-colors mb-2">
@@ -397,7 +402,8 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                     </div>
                     <div className="flex items-center justify-between pt-4 border-t border-[#171310]/10">
                       <span className="font-serif text-xl font-semibold text-[#8C6B32]">
-                        From {formatPrice(rel.pricePKR, rel.priceUSD, currency)}
+                        {rel.priceLabel ??
+                          `From ${formatPrice(rel.pricePKR, rel.priceUSD, currency)}`}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#171310] group-hover:text-[#8C6B32]">
                         <span>View Details</span>
