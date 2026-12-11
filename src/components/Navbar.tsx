@@ -31,7 +31,7 @@ export function Navbar({ currency, onCurrencyChange }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0C0A09]/92 backdrop-blur-xl border-b border-[#C8A262]/25 py-3 shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
+          ? "bg-[#0C0A09]/95 backdrop-blur-xl border-b border-[#C8A262]/25 py-3 shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
           : "bg-gradient-to-b from-[#0C0A09]/90 to-transparent py-4 sm:py-5"
       }`}
     >

@@ -303,7 +303,7 @@ export function ServicesSection({
               onClick={() => setActiveCategory("favorites")}
               className={`rounded-full px-4 sm:px-5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.15em] font-medium transition-all cursor-pointer ${
                 activeCategory === "favorites"
-                  ? "bg-[#8C6B32] text-[#F8F4EE] shadow-md"
+                  ? "bg-[#171310] text-[#E5C787] shadow-md"
                   : "bg-[#C8A262]/20 text-[#8C6B32] hover:bg-[#C8A262]/30"
               }`}
             >
