@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Calendar,
   Clock,
@@ -38,13 +38,6 @@ export function BookingSection({ preselectedService }: BookingSectionProps) {
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [bookingRef, setBookingRef] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (preselectedService) {
-      setSelectedService(preselectedService);
-      setBookingRef(null);
-    }
-  }, [preselectedService]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

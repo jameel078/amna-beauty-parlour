@@ -42,7 +42,10 @@ export default function Home() {
         />
         <GallerySection />
         <TestimonialsSection />
-        <BookingSection preselectedService={selectedService} />
+        <BookingSection
+          key={selectedService || "default"}
+          preselectedService={selectedService}
+        />
       </main>
       <Footer />
     </div>

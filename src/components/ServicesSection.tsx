@@ -142,7 +142,7 @@ export function ServicesSection({
   onSelectService,
 }: ServicesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<
-    "all" | (typeof SERVICE_CATEGORIES)[number]["id"]
+    "all" | "favorites" | (typeof SERVICE_CATEGORIES)[number]["id"]
   >("all");
   const [expandedItem, setExpandedItem] = useState<string | null>(
     "Signature Barat / Nikkah"
@@ -151,6 +151,8 @@ export function ServicesSection({
   const filteredServices =
     activeCategory === "all"
       ? SERVICES
+      : activeCategory === "favorites"
+      ? SERVICES.filter((item) => Boolean(item.badge))
       : SERVICES.filter((item) => item.category === activeCategory);
 
   return (
@@ -296,6 +298,17 @@ export function ServicesSection({
             >
               All Services
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveCategory("favorites")}
+              className={`rounded-full px-4 sm:px-5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.15em] font-medium transition-all cursor-pointer ${
+                activeCategory === "favorites"
+                  ? "bg-[#8C6B32] text-[#F8F4EE] shadow-md"
+                  : "bg-[#C8A262]/20 text-[#8C6B32] hover:bg-[#C8A262]/30"
+              }`}
+            >
+              ★ Client Favorites
+            </button>
             {SERVICE_CATEGORIES.map((category) => {
               const isActive = activeCategory === category.id;
               return (
@@ -315,12 +328,13 @@ export function ServicesSection({
             })}
           </div>
 
-          {/* 3-Column Rounded Service Menu Cards */}
+          {/* 3-Column Rounded Service Menu Cards (Entire Card Clickable) */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredServices.map((service) => (
-              <div
+              <Link
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/85 p-6 sm:p-7 transition-all duration-300 hover:border-[#C8A262] hover:shadow-[0_18px_45px_rgba(23,19,16,0.07)]"
+                href={`/services/${service.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[#171310]/10 bg-white/90 p-6 sm:p-7 transition-all duration-300 hover:border-[#C8A262] hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,19,16,0.09)]"
               >
                 <div>
                   {service.badge && (
@@ -328,13 +342,8 @@ export function ServicesSection({
                       {service.badge}
                     </span>
                   )}
-                  <h3 className="font-serif text-2xl text-[#171310] leading-snug mb-2">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="hover:text-[#8C6B32] transition-colors"
-                    >
-                      {service.name}
-                    </Link>
+                  <h3 className="font-serif text-2xl text-[#171310] leading-snug mb-2 group-hover:text-[#8C6B32] transition-colors">
+                    {service.name}
                   </h3>
                   <p className="text-sm text-[#5C5248] leading-relaxed mb-5">
                     {service.description}
@@ -354,24 +363,25 @@ export function ServicesSection({
                   </div>
 
                   <div className="flex items-center justify-between gap-4">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171310] group-hover:text-[#8C6B32] transition-colors"
-                    >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171310] group-hover:text-[#8C6B32] transition-colors">
                       <span>View Details</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
+                    </span>
 
                     <button
                       type="button"
-                      onClick={() => onSelectService(service.name)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSelectService(service.name);
+                      }}
                       className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C6B32] hover:text-[#171310] transition-colors cursor-pointer"
                     >
                       Quick Book
                     </button>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

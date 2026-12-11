@@ -11,6 +11,7 @@ import {
   Sparkles,
   ShieldCheck,
   MapPin,
+  CreditCard,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -27,6 +28,70 @@ interface ServiceDetailClientProps {
   service: ServiceItem;
 }
 
+const CATEGORY_WORK_GALLERY: Record<
+  ServiceItem["category"],
+  { src: string; caption: string }[]
+> = {
+  makeup: [
+    { src: "/images/bridal-glam.jpg", caption: "Luminous Airbrush & Bridal Finish" },
+    {
+      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+      caption: "Sculpted Eye & Champagne Glow",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      caption: "Long-Wear Red Carpet Glam",
+    },
+  ],
+  hair: [
+    {
+      src: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+      caption: "Silk Blowout & Dimensional Shine",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+      caption: "Soft Waves & Couture Styling",
+    },
+    { src: "/images/bridal-glam.jpg", caption: "Bridal Hair & Floral Setting" },
+  ],
+  skin: [
+    {
+      src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+      caption: "Diamond Exfoliation & Serum Infusion",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      caption: "Glass-Skin Radiance & Hydration",
+    },
+    { src: "/images/bridal-glam.jpg", caption: "Pre-Bridal Luminous Complexion" },
+  ],
+  nails: [
+    {
+      src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      caption: "Precision Nail Care & Polish",
+    },
+    { src: "/images/bridal-glam.jpg", caption: "Bridal Hand & Mehndi Artistry" },
+    {
+      src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+      caption: "Relaxing Spa Pedicure & Paraffin",
+    },
+  ],
+  aesthetics: [
+    {
+      src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+      caption: "Clinical Skin Assessment & Glow",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+      caption: "Even-Toned Porcelain Complexion",
+    },
+    {
+      src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+      caption: "Zero-Downtime Firm & Radiant Skin",
+    },
+  ],
+};
+
 export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   const [currency, setCurrency] = useState<Currency>("PKR");
 
@@ -37,6 +102,29 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   const relatedServices = SERVICES.filter(
     (item) => item.category === service.category && item.id !== service.id
   ).slice(0, 3);
+
+  const workGallery = CATEGORY_WORK_GALLERY[service.category];
+
+  const paymentTiers = [
+    {
+      name: "Senior Specialist",
+      pricePKR: service.pricePKR,
+      priceUSD: service.priceUSD,
+      note: "Standard studio appointment with full luxury formulations",
+    },
+    {
+      name: "Master Creative Director",
+      pricePKR: Math.round(service.pricePKR * 1.35),
+      priceUSD: Math.round(service.priceUSD * 1.35),
+      note: "Priority scheduling with our Lead Creative Director",
+    },
+    {
+      name: "VIP Private Suite Experience",
+      pricePKR: Math.round(service.pricePKR * 1.55),
+      priceUSD: Math.round(service.priceUSD * 1.55),
+      note: "Private soundproof suite, refreshments & dedicated assistant",
+    },
+  ];
 
   const whatsappText = encodeURIComponent(
     `Assalam-o-Alaikum AMNA Premier Beauty Atelier! I would like to book:\n• Service: ${service.name}\n• Starting Price: ${formatPrice(
@@ -58,11 +146,11 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#C8A262] hover:text-[#E5C787] transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to All Services</span>
+            <span>Back to Home &amp; Services</span>
           </Link>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Clean Vertically Centered Title, Price, Duration, Description, CTAs */}
+            {/* Left Column: Title, Price, Duration, Description, CTAs */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-block rounded-full border border-[#C8A262]/40 bg-[#16120F] px-3.5 py-1 text-[10px] uppercase tracking-[0.22em] text-[#E5C787]">
@@ -145,56 +233,126 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
           </div>
         </div>
 
-        {/* 3. Warm Alabaster Band: What We Do in This Service + Formulations & Suitability */}
+        {/* 3. Warm Alabaster Band: Payment Tiers + What We Do + Work Pictures */}
         <section className="bg-[#F8F4EE] text-[#171310] py-20 sm:py-24">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left: What's Included Checklist */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#171310]/10 bg-white/90 p-7 sm:p-10 shadow-[0_14px_40px_rgba(23,19,16,0.05)] space-y-6">
-              <div>
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
+            {/* Full Payment & Checklist Split */}
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left: What We Do Checklist */}
+              <div className="lg:col-span-6 rounded-3xl border border-[#171310]/10 bg-white/90 p-7 sm:p-10 shadow-[0_14px_40px_rgba(23,19,16,0.05)] space-y-6">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-[#8C6B32] font-semibold">
+                    Service Breakdown
+                  </p>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#171310] mt-1">
+                    What We Do in This{" "}
+                    <span className="italic text-[#8C6B32]">Service</span>
+                  </h2>
+                </div>
+
+                <ul className="space-y-4">
+                  {service.whatsIncluded.map((step) => (
+                    <li
+                      key={step}
+                      className="flex items-start gap-3.5 text-sm sm:text-base text-[#3A322B]"
+                    >
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C8A262]/20 text-[#8C6B32]">
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-[#171310]/10 text-sm">
+                  <div className="space-y-1">
+                    <p className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#8C6B32] font-semibold">
+                      <ShieldCheck className="h-4 w-4" />
+                      <span>Formulations</span>
+                    </p>
+                    <p className="text-[#4A4138]">{service.productsUsed}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#8C6B32] font-semibold">
+                      <MapPin className="h-4 w-4" />
+                      <span>Ideal For</span>
+                    </p>
+                    <p className="text-[#4A4138]">{service.idealFor}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Complete Payment & Artist Tiers */}
+              <div className="lg:col-span-6 rounded-3xl border border-[#C8A262]/35 bg-[#151210] text-[#F5EFE6] p-7 sm:p-10 shadow-[0_20px_50px_rgba(23,19,16,0.12)] space-y-6">
+                <div>
+                  <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#E5C787] font-semibold">
+                    <CreditCard className="h-3.5 w-3.5 text-[#C8A262]" />
+                    <span>Payment &amp; Artist Packages</span>
+                  </p>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#F8F4EE] mt-1">
+                    Transparent{" "}
+                    <span className="italic text-[#E5C787]">Pricing</span>
+                  </h2>
+                </div>
+
+                <div className="divide-y divide-[#C8A262]/15">
+                  {paymentTiers.map((tier) => (
+                    <div
+                      key={tier.name}
+                      className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
+                      <div>
+                        <p className="font-serif text-xl text-[#F8F4EE]">
+                          {tier.name}
+                        </p>
+                        <p className="text-xs text-[#A99D90] mt-0.5">
+                          {tier.note}
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-serif text-2xl font-semibold text-[#E5C787]">
+                        {formatPrice(tier.pricePKR, tier.priceUSD, currency)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl border border-[#C8A262]/20 bg-[#1D1814] p-4 text-xs text-[#C9BDAF] leading-relaxed">
+                  <strong className="text-[#E5C787]">Payment Methods:</strong>{" "}
+                  Cash at Kasur Atelier, Bank Transfer, JazzCash &amp; EasyPaisa.
+                  30% advance confirms Bridal &amp; VIP slots.
+                </div>
+              </div>
+            </div>
+
+            {/* Work Pictures Gallery ("Our Work in This Service") */}
+            <div className="space-y-8">
+              <div className="text-center max-w-2xl mx-auto space-y-2">
                 <p className="text-[11px] uppercase tracking-[0.26em] text-[#8C6B32] font-semibold">
-                  Service Breakdown
+                  Visual Portfolio
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#171310] mt-1">
-                  What We Do in This{" "}
-                  <span className="italic text-[#8C6B32]">Service</span>
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#171310]">
+                  Our Work in{" "}
+                  <span className="italic text-[#8C6B32]">{categoryLabel}</span>
                 </h2>
               </div>
 
-              <ul className="space-y-4">
-                {service.whatsIncluded.map((step) => (
-                  <li
-                    key={step}
-                    className="flex items-start gap-3.5 text-sm sm:text-base text-[#3A322B]"
+              <div className="grid sm:grid-cols-3 gap-6">
+                {workGallery.map((pic) => (
+                  <div
+                    key={pic.caption}
+                    className="group relative overflow-hidden rounded-2xl border border-[#171310]/10 bg-white aspect-[4/5] shadow-md"
                   >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C8A262]/20 text-[#8C6B32]">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <span>{step}</span>
-                  </li>
+                    <img
+                      src={pic.src}
+                      alt={pic.caption}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09]/85 via-transparent to-transparent" />
+                    <p className="absolute bottom-4 left-4 right-4 font-serif text-lg text-[#F8F4EE]">
+                      {pic.caption}
+                    </p>
+                  </div>
                 ))}
-              </ul>
-            </div>
-
-            {/* Right: Formulations & Ideal For Cards */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="rounded-2xl border border-[#171310]/10 bg-white/90 p-6 sm:p-7 space-y-2">
-                <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#8C6B32] font-semibold">
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>Luxury Formulations Used</span>
-                </p>
-                <p className="text-sm sm:text-base text-[#4A4138] leading-relaxed">
-                  {service.productsUsed}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#171310]/10 bg-white/90 p-6 sm:p-7 space-y-2">
-                <p className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#8C6B32] font-semibold">
-                  <MapPin className="h-4 w-4" />
-                  <span>Ideal For · Kasur Atelier</span>
-                </p>
-                <p className="text-sm sm:text-base text-[#4A4138] leading-relaxed">
-                  {service.idealFor}
-                </p>
               </div>
             </div>
           </div>

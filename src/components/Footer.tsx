@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Sparkles, Phone, MessageCircle } from "lucide-react";
 
 export function Footer() {
@@ -25,24 +26,24 @@ export function Footer() {
           </h4>
           <ul className="space-y-2.5 text-xs">
             <li>
-              <a href="#services" className="hover:text-[#F8F4EE]">
+              <Link href="/#services" className="hover:text-[#F8F4EE]">
                 Signature Services
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#bridal" className="hover:text-[#F8F4EE]">
+              <Link href="/#bridal" className="hover:text-[#F8F4EE]">
                 Bridal Atelier
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#gallery" className="hover:text-[#F8F4EE]">
+              <Link href="/#gallery" className="hover:text-[#F8F4EE]">
                 Editorial Lookbook
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#booking" className="hover:text-[#F8F4EE]">
+              <Link href="/#booking" className="hover:text-[#F8F4EE]">
                 Private Booking
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
