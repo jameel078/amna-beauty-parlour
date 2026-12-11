@@ -22,6 +22,7 @@ interface FeaturedOffering {
   subtitle: string;
   prompt: string;
   ctaLabel: string;
+  ctaHref: string;
   image: string;
   imageAlt: string;
   reverse?: boolean;
@@ -36,7 +37,8 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
     subtitle:
       "Whether it is your Barat, Walima, or an intimate family celebration, our artists craft luminous, camera-ready looks tailored to your features.",
     prompt: "Let us create a look that perfectly matches your style and occasion.",
-    ctaLabel: "Reserve Makeup Session",
+    ctaLabel: "Explore Makeup Offers",
+    ctaHref: "/services/signature-walima-couture",
     image: "/images/bridal-glam.jpg",
     imageAlt: "AMNA Signature Bridal Makeup",
     items: [
@@ -73,7 +75,8 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
     subtitle:
       "Step into quiet luxury with therapist-led facials, diamond micro-exfoliation, and holistic body rituals designed for instant radiance.",
     prompt: "Let us pamper you with spa treatments that restore your natural glow.",
-    ctaLabel: "Reserve Spa Ritual",
+    ctaLabel: "Explore Spa Offers",
+    ctaHref: "/services/power-bright-diamond-facial",
     image:
       "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
     imageAlt: "AMNA Luxury Facial & Spa Ritual",
@@ -106,7 +109,8 @@ const FEATURED_OFFERINGS: FeaturedOffering[] = [
     subtitle:
       "From precision senior-stylist cuts and silk blowouts to dimensional French balayage and deep-repair keratin protein therapy.",
     prompt: "Discover expert hair artistry tailored to protect and elevate every strand.",
-    ctaLabel: "Reserve Hair Session",
+    ctaLabel: "Explore Hair Offers",
+    ctaHref: "/services/french-balayage-highlights",
     image:
       "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80",
     imageAlt: "AMNA Hair Couture & Balayage",
@@ -239,14 +243,13 @@ export function ServicesSection({
                     {block.prompt}
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(block.items[0].name)}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#171310] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F8F4EE] hover:bg-[#8C6B32] transition-colors cursor-pointer"
+                  <Link
+                    href={block.ctaHref}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#171310] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F8F4EE] hover:bg-[#8C6B32] transition-colors"
                   >
                     <span>{block.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" />
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Editorial Photo */}
