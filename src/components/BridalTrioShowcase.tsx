@@ -6,19 +6,19 @@ import { PARTNER_BRANDS } from "@/data/parlourData";
 const TRIO_PORTRAITS = [
   {
     src: "/images/bridal-glam.jpg",
-    alt: "AMNA Signature Barat Bridal Couture",
+    alt: "AMNA Signature Barat & Nikkah Bridal Couture",
     label: "Barat & Nikkah",
     offset: "translate-y-0",
   },
   {
-    src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80",
-    alt: "AMNA Walima & Reception Couture",
+    src: "/images/walima-glam.jpg",
+    alt: "AMNA Walima Glam & Reception Couture",
     label: "Walima Glam",
     offset: "translate-y-6 sm:translate-y-10",
   },
   {
-    src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80",
-    alt: "AMNA Editorial Soft Glam",
+    src: "/images/soft-editorial.jpg",
+    alt: "AMNA Soft Editorial Glam",
     label: "Soft Editorial",
     offset: "translate-y-2 sm:translate-y-4",
   },

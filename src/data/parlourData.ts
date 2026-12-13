@@ -65,10 +65,8 @@ export const SERVICE_CATEGORIES = [
 ] as const;
 
 const IMG_BRIDAL = "/images/bridal-glam.jpg";
-const IMG_MAKEUP =
-  "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80";
-const IMG_EDITORIAL =
-  "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80";
+const IMG_MAKEUP = "/images/walima-glam.jpg";
+const IMG_EDITORIAL = "/images/soft-editorial.jpg";
 const IMG_HAIR =
   "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80";
 const IMG_SPA =
